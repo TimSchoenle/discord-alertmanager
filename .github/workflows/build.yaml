@@ -61,7 +61,7 @@ jobs:
       # taking a service container, so that `cargo test` on a laptop exercises the same backend
       # this job does. The runner image ships a Docker daemon, so nothing here has to arrange one.
       - name: Run Test
-        uses: TimSchoenle/actions/actions/rust/test@7594d1c64de290a99195e47fc6d7b5699243b951 # tag=actions-rust-test-v2.0.2
+        uses: TimSchoenle/actions/actions/rust/test@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-rust-test-v2.0.3
         with:
           test_arguments: '--workspace --all-features'
 
@@ -103,7 +103,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Coverage
-        uses: TimSchoenle/actions/actions/rust/coverage-codecov@7594d1c64de290a99195e47fc6d7b5699243b951 # tag=actions-rust-coverage-codecov-v2.1.2
+        uses: TimSchoenle/actions/actions/rust/coverage-codecov@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-rust-coverage-codecov-v2.1.3
         with:
           test_arguments: '--workspace --all-features'
           flags: rust
@@ -329,7 +329,7 @@ jobs:
       # `image` is empty, so the two checks needing one are skipped and this job stays the
       # cheap half.
       - name: Check the committed contract and the Dockerfile LABEL region
-        uses: TimSchoenle/actions/actions/rust/config-contract@7594d1c64de290a99195e47fc6d7b5699243b951 # tag=actions-rust-config-contract-v2.0.8
+        uses: TimSchoenle/actions/actions/rust/config-contract@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-rust-config-contract-v2.0.9
         with:
           example: config-schema
           package: discord-alertmanager-config
@@ -441,7 +441,7 @@ jobs:
       # a contract behind it.
       - name: Verify the image carries the contract labels
         id: contract
-        uses: TimSchoenle/actions/actions/rust/config-contract@7594d1c64de290a99195e47fc6d7b5699243b951 # tag=actions-rust-config-contract-v2.0.8
+        uses: TimSchoenle/actions/actions/rust/config-contract@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-rust-config-contract-v2.0.9
         with:
           example: config-schema
           package: discord-alertmanager-config
@@ -490,7 +490,7 @@ jobs:
       # from overwriting each other's results. `comment: summary` because a leg can only own its
       # own comment: each one uploads a fragment, and `image-size-report` below posts one table.
       - name: Check Docker image
-        uses: TimSchoenle/actions/actions/docker/image-check@ded012bb09f11e42381c9b1b7c3ff0dbc09156bf # tag=actions-docker-image-check-v1.1.19
+        uses: TimSchoenle/actions/actions/docker/image-check@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-docker-image-check-v1.1.20
         with:
           image: discord-alertmanager:test
           platform: ${{ matrix.platform }}
@@ -516,7 +516,7 @@ jobs:
           egress-policy: audit
 
       - name: Comment image size on PR
-        uses: TimSchoenle/actions/actions/docker/image-check-summary@ded012bb09f11e42381c9b1b7c3ff0dbc09156bf # tag=actions-docker-image-check-summary-v2.0.9
+        uses: TimSchoenle/actions/actions/docker/image-check-summary@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-docker-image-check-summary-v2.0.10
 
   dependency-review:
     name: Dependency Review
