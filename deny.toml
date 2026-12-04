@@ -44,6 +44,10 @@ ignore = [
     # the image (`cargo build -p discord-alertmanager`). `testcontainers` 0.28 still depends on it.
     # Reviewed 2026-11-15; re-review when `testcontainers` replaces it.
     { id = "RUSTSEC-2026-0440", reason = "Unmaintained, reached only through testcontainers in tests and xtask; nothing it touches ships." },
+    # `chrono` is unmaintained: informational, no vulnerability and no patched release. Moving this
+    # workspace to jiff or time would not remove it, because serenity 0.12 and sqlx 0.9 depend on
+    # it themselves. Reviewed 2026-12-04; re-review when both offer a chrono-free release.
+    { id = "RUSTSEC-2026-0543", reason = "Unmaintained only; serenity and sqlx depend on chrono themselves, so no change here removes it." },
 ]
 
 [licenses]
