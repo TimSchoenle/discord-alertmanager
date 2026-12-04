@@ -70,7 +70,11 @@ allow = [
 ]
 
 [bans]
-multiple-versions = "warn"
+# `deny` with an explicit skip list below: a new duplicate fails CI and gets a decision, instead of
+# joining a warning nobody reads. CI runs cargo-deny with `-D unnecessary-skip`, and the Generate
+# workflow deletes an entry on the pull request that resolves its duplicate
+# (rust/cargo-deny-prune), so the list shrinks on its own and only grows by review.
+multiple-versions = "deny"
 wildcards = "deny"
 # A path dependency inside this workspace carries no version requirement, which is the correct
 # way to name a sibling crate and not the unpinned registry dependency this rule exists to catch.
@@ -92,6 +96,50 @@ deny = [
     # `tracing-subscriber` uses for its span registry, and `deadpool`, which the container
     # runtime client used by the build tooling pools connections with.
     { name = "lazy_static", wrappers = ["sharded-slab", "deadpool"] },
+]
+
+# Duplicate versions, all transitive, recorded when this policy moved from `warn` to `deny`
+# (2026-12-04). A record of the current state, not an approval. Keep one entry per line and no
+# multi-line strings in this array: the pruning edits it line by line.
+skip = [
+    { crate = "base64" },
+    { crate = "block-buffer" },
+    { crate = "cpufeatures" },
+    { crate = "crypto-common" },
+    { crate = "digest" },
+    { crate = "getrandom" },
+    { crate = "hashbrown" },
+    { crate = "itertools" },
+    { crate = "r-efi" },
+    { crate = "rand" },
+    { crate = "rand_chacha" },
+    { crate = "rand_core" },
+    { crate = "reqwest" },
+    { crate = "rustls" },
+    { crate = "rustls-webpki" },
+    { crate = "secrecy" },
+    { crate = "syn" },
+    { crate = "thiserror" },
+    { crate = "thiserror-impl" },
+    { crate = "tokio-rustls" },
+    { crate = "tower-http" },
+    { crate = "webpki-roots" },
+    { crate = "windows-core" },
+    { crate = "windows-implement" },
+    { crate = "windows-interface" },
+    { crate = "windows-link" },
+    { crate = "windows-result" },
+    { crate = "windows-strings" },
+    { crate = "windows-sys" },
+    { crate = "windows-targets" },
+    { crate = "windows_aarch64_gnullvm" },
+    { crate = "windows_aarch64_msvc" },
+    { crate = "windows_i686_gnu" },
+    { crate = "windows_i686_gnullvm" },
+    { crate = "windows_i686_msvc" },
+    { crate = "windows_x86_64_gnu" },
+    { crate = "windows_x86_64_gnullvm" },
+    { crate = "windows_x86_64_msvc" },
 ]
 
 [sources]
