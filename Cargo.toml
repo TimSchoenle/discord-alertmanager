@@ -112,7 +112,7 @@ tracing-subscriber = { version = "0.3", default-features = false, features = [
     "std",
 ] }
 metrics = "0.25"
-metrics-exporter-prometheus = { version = "0.18", default-features = false }
+metrics-exporter-prometheus = { version = "0.19", default-features = false }
 # `default-features = false` is what keeps the one-TLS-stack rule. Sentry's own `transport`
 # feature is reqwest plus native-tls, and `deny.toml` bans the second half outright; its `reqwest`
 # feature is no better here, because sentry 0.49 asks for reqwest 0.13 while serenity holds this
