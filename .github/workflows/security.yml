@@ -86,3 +86,8 @@ jobs:
         with:
           command: check
           arguments: ''
+          # `-D unnecessary-skip` keeps the duplicate skip list in deny.toml honest: an entry whose
+          # duplicate is gone fails here, and the Generate workflow deletes it on the pull request
+          # that resolved it. `command-arguments`, not `arguments`: cargo-deny takes `-D` only after
+          # the subcommand.
+          command-arguments: -D unnecessary-skip

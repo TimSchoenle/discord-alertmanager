@@ -148,11 +148,61 @@ jobs:
           artifact_name: docs-render
           paths: README.md docs/config.md docs/config.json docs/config.contract.json config.example.toml
 
+  # Deletes the [bans] skip entries cargo-deny reports as unnecessary, which `-D unnecessary-skip`
+  # in security.yml would otherwise fail on, so a dependency update that resolves a duplicate does not need a
+  # hand edit. It runs `cargo metadata` with the toolchain the pull request names, holds no secret
+  # and hands on only a patch; generate-commit.yaml commits a deny.toml change only after
+  # rust/cargo-deny-prune in verify mode has checked that it lost nothing but skip entries. A new duplicate
+  # is never written here: it fails cargo-deny for a person to decide.
+  cargo-deny-skips:
+    name: cargo-deny skip list
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read # to fetch code
+    outputs:
+      has_changes: ${{ steps.patch.outputs.has_changes }}
+      artifact_name: ${{ steps.patch.outputs.artifact_name }}
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      # The pull request head, not the default merge commit: the patch is committed to the branch,
+      # so it has to be computed against the commit the branch points at.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      # cargo-deny reads the graph through `cargo metadata`.
+      - name: Install pinned toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+
+      # The release cargo-deny-action runs in security.yml: another release can disagree about which skip
+      # entries are unnecessary.
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-deny@0.22.2
+
+      - name: Prune resolved cargo-deny skip entries
+        uses: TimSchoenle/actions/actions/rust/cargo-deny-prune@a89ce2a0556cbbedc9e5927f14d107c2c4ba5995 # tag=actions-rust-cargo-deny-prune-v1.3.0
+
+      - name: Create Patch
+        id: patch
+        uses: TimSchoenle/actions/actions/common/create-patch@cd3324e1dab3231c14d0f6d40fff4036ec63aca2 # tag=actions-common-create-patch-v2.1.3
+        with:
+          artifact_name: cargo-deny-skips
+          paths: 'deny.toml'
+
   # The required check. It needs every generator above and runs whatever their result, so it
   # reports on every pull request.
   verdict:
     name: Generated Files
-    needs: [ fmt, render ]
+    needs: [ fmt, render, cargo-deny-skips ]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
