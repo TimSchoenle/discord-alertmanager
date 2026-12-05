@@ -28,6 +28,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Release-please pull requests (a `release-please--` branch of this repository, opened by the
+  # release App, user id 248313786) only bump the version and write the changelog, and every
+  # suite below already ran on the commits being released, so those jobs skip on them. A
+  # skipped job satisfies a required check, so the pull request stays mergeable.
+  # `check`, `config-docs`, `config-contract` and `dependency-review` still run: they compile the
+  # crate at the new version and check the generated docs and contract that record it. `CI Summary`
+  # treats a skipped job as passed.
   check:
     name: Check
     runs-on: ubuntu-latest
@@ -47,6 +54,10 @@ jobs:
 
   test:
     name: Test
+    if: >-
+      ${{ !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -67,6 +78,10 @@ jobs:
 
   clippy:
     name: Clippy
+    if: >-
+      ${{ !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -101,9 +116,12 @@ jobs:
     # Safe only because a stack merges bottom-up: each pull request becomes the lowest before it
     # can merge, and landing the one below rebases it, a push that runs this job again.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     timeout-minutes: 30
     permissions:
       contents: read # Required to checkout the code
@@ -125,6 +143,10 @@ jobs:
   # notices. `missing_docs` is in `[workspace.lints.rust]` and fails `check` on its own.
   doc:
     name: Doc
+    if: >-
+      ${{ !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -174,9 +196,12 @@ jobs:
     runs-on: ubuntu-latest
     # Stack tier: same condition and reason as `coverage`.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     timeout-minutes: 10
     permissions:
       contents: read # Required to checkout the code
@@ -216,6 +241,10 @@ jobs:
   # crate documentation and `deny.toml` both name this job, and both would be prose without it.
   architecture:
     name: Architecture
+    if: >-
+      ${{ !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -285,6 +314,10 @@ jobs:
   # here rather than in an ordinary build that would trust the stale cache.
   query-cache:
     name: Query Cache
+    if: >-
+      ${{ !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -361,9 +394,12 @@ jobs:
     needs: check
     # Stack tier: same condition and reason as `coverage`.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     strategy:
       fail-fast: false
       matrix:
@@ -529,10 +565,13 @@ jobs:
     needs: docker-build-test
     # Stack tier: same condition and reason as `coverage`.
     if: >-
-      always() && github.event_name == 'pull_request'
+      (always() && github.event_name == 'pull_request'
       && (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size))
+      && !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     permissions:
       contents: read # Required by docker/image-check-summary
       pull-requests: write # Required to comment on PRs with image size
