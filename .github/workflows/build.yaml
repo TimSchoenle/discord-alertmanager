@@ -32,6 +32,7 @@ jobs:
   # below already ran on the commits being released, so the suites skip on them. `release-pr`
   # decides that once; the gated jobs read its `skip` output. A skipped job satisfies a required
   # check, so the pull request stays mergeable.
+  # `!cancelled()` keeps a failed `release-pr` from skipping them: the suites then run.
   # `check`, `config-docs`, `config-contract` and `dependency-review` still run: they compile the
   # crate at the new version and check the generated docs and contract that record it.
   release-pr:
@@ -88,7 +89,7 @@ jobs:
   test:
     name: Test
     needs: release-pr
-    if: needs.release-pr.outputs.skip != 'true'
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -110,7 +111,7 @@ jobs:
   clippy:
     name: Clippy
     needs: release-pr
-    if: needs.release-pr.outputs.skip != 'true'
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -149,7 +150,7 @@ jobs:
       (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
       || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
-      && needs.release-pr.outputs.skip != 'true'
+      && needs.release-pr.outputs.skip != 'true' && !cancelled()
     timeout-minutes: 30
     permissions:
       contents: read # Required to checkout the code
@@ -172,7 +173,7 @@ jobs:
   doc:
     name: Doc
     needs: release-pr
-    if: needs.release-pr.outputs.skip != 'true'
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -226,7 +227,7 @@ jobs:
       (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
       || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
-      && needs.release-pr.outputs.skip != 'true'
+      && needs.release-pr.outputs.skip != 'true' && !cancelled()
     timeout-minutes: 10
     permissions:
       contents: read # Required to checkout the code
@@ -267,7 +268,7 @@ jobs:
   architecture:
     name: Architecture
     needs: release-pr
-    if: needs.release-pr.outputs.skip != 'true'
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -338,7 +339,7 @@ jobs:
   query-cache:
     name: Query Cache
     needs: release-pr
-    if: needs.release-pr.outputs.skip != 'true'
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -418,7 +419,7 @@ jobs:
       (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
       || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
-      && needs.release-pr.outputs.skip != 'true'
+      && needs.release-pr.outputs.skip != 'true' && !cancelled() && needs.check.result == 'success'
     strategy:
       fail-fast: false
       matrix:
