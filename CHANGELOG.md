@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.10.0](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.9.7...v0.10.0) (2026-12-06)
+
+
+### Features
+
+* prune unnecessary cargo-deny skip entries automatically ([#275](https://github.com/TimSchoenle/discord-alertmanager/issues/275)) ([ee35d2a](https://github.com/TimSchoenle/discord-alertmanager/commit/ee35d2add545c3a509e1410c5155ea9f1cd4a780))
+
+
+### Bug Fixes
+
+* clear the failing cargo-deny advisories check ([#276](https://github.com/TimSchoenle/discord-alertmanager/issues/276)) ([cd6dc7b](https://github.com/TimSchoenle/discord-alertmanager/commit/cd6dc7b0d1204d61f455213983e6c64203a5155d))
+
+
+### Dependencies
+
+* **deps:** update rust crate metrics to 0.25 ([#272](https://github.com/TimSchoenle/discord-alertmanager/issues/272)) ([7a794fc](https://github.com/TimSchoenle/discord-alertmanager/commit/7a794fc7bb7908edb9074fae68c5588692d916d8))
+* **deps:** update rust crate metrics-exporter-prometheus to 0.19 ([#273](https://github.com/TimSchoenle/discord-alertmanager/issues/273)) ([f692c4b](https://github.com/TimSchoenle/discord-alertmanager/commit/f692c4b632e31c041baa4f57121e1445ad1583af))
+* **deps:** update rust crate rustls to v0.23.47 ([#279](https://github.com/TimSchoenle/discord-alertmanager/issues/279)) ([dbb9fa3](https://github.com/TimSchoenle/discord-alertmanager/commit/dbb9fa30e671bbd45da8423328978db58ab68f18))
+
 ## [0.9.7](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.9.6...v0.9.7) (2026-12-03)
 
 
