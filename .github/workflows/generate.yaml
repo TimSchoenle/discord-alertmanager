@@ -186,7 +186,7 @@ jobs:
       - name: Install cargo-deny
         uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
-          tool: cargo-deny@0.22.2
+          tool: cargo-deny@0.22.3
 
       - name: Prune resolved cargo-deny skip entries
         uses: TimSchoenle/actions/actions/rust/cargo-deny-prune@a89ce2a0556cbbedc9e5927f14d107c2c4ba5995 # tag=actions-rust-cargo-deny-prune-v1.3.0
