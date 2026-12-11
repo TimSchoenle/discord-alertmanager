@@ -92,8 +92,10 @@ edited by hand: the release pull request writes both, along with every member ve
 release-please keeps a pull request open holding the next version and the changelog entry for
 everything merged since the last tag. Merging it creates the tag, and
 `.github/workflows/release-please.yaml` builds the image on both architectures and publishes it to
-Docker Hub and to GitHub Container Registry, signs each index with cosign, and attaches the
-configuration contract to the pushed digest as a signed OCI referrer.
+Docker Hub and to GitHub Container Registry, signs each index with cosign, attaches the
+configuration contract to the pushed digest as a signed OCI referrer, and publishes it with its
+checksum on the GitHub release. The contract steps are the shared `terrace/release-contract`
+action from TimSchoenle/actions.
 
 `release-please-config.json` sets `release-type: simple` and does the version bumps through
 `extra-files`, which is not the obvious choice for a Rust project. `rust` is unusable here: its
