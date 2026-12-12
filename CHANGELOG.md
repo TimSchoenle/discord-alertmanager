@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.10.0...v0.10.1) (2026-12-12)
+
+
+### Dependencies
+
+* **deps:** update rust crate serde to v1.0.230 ([#296](https://github.com/TimSchoenle/discord-alertmanager/issues/296)) ([1342cc2](https://github.com/TimSchoenle/discord-alertmanager/commit/1342cc2195345c7dafb4fc95b201329b2fb1c4d0))
+
 ## [0.10.0](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.9.7...v0.10.0) (2026-12-11)
 
 
