@@ -888,7 +888,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -914,7 +914,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-am"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -936,7 +936,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-config"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "secrecy 0.10.3",
  "serde",
@@ -948,7 +948,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-core"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "chrono",
  "proptest",
@@ -961,7 +961,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-discord"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -986,7 +986,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-engine"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -1005,7 +1005,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-ingest"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -1029,7 +1029,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-runtime"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -1048,7 +1048,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-store"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -1061,7 +1061,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-store-postgres"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -1080,7 +1080,7 @@ dependencies = [
 
 [[package]]
 name = "discord-alertmanager-store-sqlite"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -5702,7 +5702,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "anyhow",
  "clap",
