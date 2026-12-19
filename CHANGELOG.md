@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.10.1](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.10.0...v0.10.1) (2026-12-19)
+
+
+### Dependencies
+
+* **deps:** update rust crate chrono to v0.4.46 ([#300](https://github.com/TimSchoenle/discord-alertmanager/issues/300)) ([4cafb93](https://github.com/TimSchoenle/discord-alertmanager/commit/4cafb93f69008e1d77d30cfb62e4d546b8ca9cab))
+* **deps:** update rust crate serde to v1.0.230 ([#296](https://github.com/TimSchoenle/discord-alertmanager/issues/296)) ([1342cc2](https://github.com/TimSchoenle/discord-alertmanager/commit/1342cc2195345c7dafb4fc95b201329b2fb1c4d0))
+* **deps:** update rust crate tokio to v1.54.2 ([#302](https://github.com/TimSchoenle/discord-alertmanager/issues/302)) ([3b96247](https://github.com/TimSchoenle/discord-alertmanager/commit/3b96247f16b830aeaa849c53bdd505b13aa8202c))
+* **deps:** update tokio-tracing monorepo ([3526495](https://github.com/TimSchoenle/discord-alertmanager/commit/3526495b0578f9d347896fee8aea9edf4e9e7509))
+* **deps:** update tokio-tracing monorepo ([#307](https://github.com/TimSchoenle/discord-alertmanager/issues/307)) ([3526495](https://github.com/TimSchoenle/discord-alertmanager/commit/3526495b0578f9d347896fee8aea9edf4e9e7509))
+
 ## [0.10.0](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.9.7...v0.10.0) (2026-12-11)
 
 
