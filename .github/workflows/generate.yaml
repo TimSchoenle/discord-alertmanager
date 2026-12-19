@@ -90,7 +90,7 @@ jobs:
       # The pinned toolchain from `rust-toolchain.toml`, as `Config Docs` in build.yaml uses, so the
       # regenerated files are byte-identical to what that gate renders.
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
 
       # The command a developer runs, not a second spelling of the cargo invocations behind it.
       # The contract is rendered without `--version`, `--revision` or `--created`, so it does not
@@ -179,7 +179,7 @@ jobs:
 
       # cargo-deny reads the graph through `cargo metadata`.
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
 
       # The release cargo-deny-action runs in security.yml: another release can disagree about which skip
       # entries are unnecessary.

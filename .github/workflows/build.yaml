@@ -192,7 +192,7 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
 
       # Once per feature set. `config-schema` gates the `Describe` derives and the generator
       # example, and the module documentation in `discord-alertmanager-config` links items that
@@ -254,7 +254,7 @@ jobs:
           echo "::notice::MSRV $msrv"
 
       - name: Install the declared MSRV toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: ${{ steps.msrv.outputs.version }}
 
@@ -285,7 +285,7 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
 
       # Invoked through `bash` rather than executed: the repository is authored on Windows, where
       # git does not record the executable bit.
@@ -314,7 +314,7 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
 
       # `db-prepare` is the other half of `xtask`, and `query-cache` runs it: it needs a container
       # runtime and a database, which this job does not.
@@ -356,7 +356,7 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
 
       # Pinned to the `sqlx` the workspace locks, and built with only the two drivers and the
       # `sqlx.toml` support each backend's per-crate database variable needs.
@@ -396,7 +396,7 @@ jobs:
       # The action checks out nothing and installs nothing — it runs after a build, where a fresh
       # checkout would discard what the build produced — so the toolchain is this job's business.
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
 
       # `image` is empty, so the two checks needing one are skipped and this job stays the
       # cheap half.
@@ -509,7 +509,7 @@ jobs:
       # cache-poisoning path zizmor flags. Only the generator is compiled, so there is nearly
       # nothing to save.
       - name: Install pinned toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: false
 
