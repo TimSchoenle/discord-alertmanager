@@ -51,7 +51,7 @@ FROM chef-${TARGETARCH} AS chef
 # the latest tag without authentication, so a rate-limited request got `null` back and the build
 # failed on the download, and two builds of one commit could ship different CLIs. The index is multi-platform, so
 # BuildKit picks the binary for the architecture being built.
-COPY --from=getsentry/sentry-cli:3.8.4@sha256:86669f74a31ff5286a05a3f8c8a6c843f0896018fc57bbed4d7889bb4bdd0156 \
+COPY --from=getsentry/sentry-cli:4.8.0@sha256:113f9223ad8a456c48dca911d5cfddbbd4b36fff3174726752b1f5aa23064934 \
     /bin/sentry-cli /usr/local/bin/sentry-cli
 
 # The upload below runs only when a token is supplied, which CI never does. Without this, a CLI
