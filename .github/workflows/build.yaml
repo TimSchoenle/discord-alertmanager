@@ -82,7 +82,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Check
-        uses: TimSchoenle/actions/actions/rust/cargo-check@49acdef9979f343817ec2a85ddd25e5f34befc8b # tag=actions-rust-cargo-check-v2.0.0
+        uses: TimSchoenle/actions/actions/rust/cargo-check@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-cargo-check-v2.0.1
         with:
           check_arguments: '--workspace --all-targets --all-features'
 
@@ -104,7 +104,7 @@ jobs:
       # taking a service container, so that `cargo test` on a laptop exercises the same backend
       # this job does. The runner image ships a Docker daemon, so nothing here has to arrange one.
       - name: Run Test
-        uses: TimSchoenle/actions/actions/rust/test@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-test-v2.0.11
+        uses: TimSchoenle/actions/actions/rust/test@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-test-v2.0.12
         with:
           test_arguments: '--workspace --all-features'
 
@@ -126,7 +126,7 @@ jobs:
       # The lint set is `[workspace.lints]` in the root manifest and is inherited by every member.
       # `-D warnings` is what turns those `warn` levels into a gate.
       - name: Run Clippy
-        uses: TimSchoenle/actions/actions/rust/clippy@ded012bb09f11e42381c9b1b7c3ff0dbc09156bf # tag=actions-rust-clippy-v2.0.1
+        uses: TimSchoenle/actions/actions/rust/clippy@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-clippy-v2.0.2
         with:
           clippy_arguments: '--workspace --all-targets --all-features -- -D warnings'
 
@@ -162,7 +162,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Coverage
-        uses: TimSchoenle/actions/actions/rust/coverage-codecov@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-coverage-codecov-v2.1.11
+        uses: TimSchoenle/actions/actions/rust/coverage-codecov@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-coverage-codecov-v2.1.12
         with:
           test_arguments: '--workspace --all-features'
           flags: rust
@@ -568,7 +568,7 @@ jobs:
       # from overwriting each other's results. `comment: summary` because a leg can only own its
       # own comment: each one uploads a fragment, and `image-size-report` below posts one table.
       - name: Check Docker image
-        uses: TimSchoenle/actions/actions/docker/image-check@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-docker-image-check-v1.1.25
+        uses: TimSchoenle/actions/actions/docker/image-check@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-docker-image-check-v1.1.26
         with:
           image: discord-alertmanager:test
           platform: ${{ matrix.platform }}
@@ -600,7 +600,7 @@ jobs:
           egress-policy: audit
 
       - name: Comment image size on PR
-        uses: TimSchoenle/actions/actions/docker/image-check-summary@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-docker-image-check-summary-v2.0.15
+        uses: TimSchoenle/actions/actions/docker/image-check-summary@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-docker-image-check-summary-v2.0.16
 
   dependency-review:
     name: Dependency Review
