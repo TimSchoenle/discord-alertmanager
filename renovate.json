@@ -15,11 +15,11 @@
       "enabled": false
     },
     {
-      "description": "testcontainers-modules requires the same testcontainers minor it was released against. 0.15 needs 0.27, so 0.28 fails to resolve. Lift this once a testcontainers-modules release depends on testcontainers 0.28, and bump both in one pull request.",
+      "description": "testcontainers-modules requires the same testcontainers minor it was released against. 0.16 needs 0.29, so 0.30 fails to resolve. Lift this once a testcontainers-modules release depends on testcontainers 0.30, and bump both in one pull request.",
       "matchPackageNames": [
         "testcontainers"
       ],
-      "allowedVersions": "<0.28"
+      "allowedVersions": "<0.30"
     },
     {
       "description": "cargo-chef stays enabled explicitly. The Dockerfile pins it by digest, so a rule elsewhere that disabled it would freeze the build toolchain image at whatever digest was current the day it was written.",
