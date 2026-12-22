@@ -385,7 +385,7 @@ dependencies = [
  "prost",
  "rand 0.10.4",
  "regex",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "rustls-pki-types",
  "rustls-platform-verifier",
  "serde",
@@ -983,7 +983,7 @@ dependencies = [
  "discord-alertmanager-engine",
  "discord-alertmanager-store",
  "reqwest 0.13.5",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "secrecy 0.10.3",
  "serde",
  "serde_json",
@@ -1783,7 +1783,7 @@ dependencies = [
  "http",
  "hyper",
  "hyper-util",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "tokio",
  "tokio-rustls 0.26.6",
  "tower-service",
@@ -3154,7 +3154,7 @@ dependencies = [
  "quinn-proto",
  "quinn-udp",
  "rustc-hash",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "socket2",
  "thiserror 2.0.21",
  "tokio",
@@ -3176,7 +3176,7 @@ dependencies = [
  "rand_pcg",
  "ring",
  "rustc-hash",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "rustls-pki-types",
  "slab",
  "thiserror 2.0.21",
@@ -3392,7 +3392,7 @@ dependencies = [
  "percent-encoding",
  "pin-project-lite",
  "quinn",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "rustls-pki-types",
  "serde",
  "serde_json",
@@ -3434,7 +3434,7 @@ dependencies = [
  "percent-encoding",
  "pin-project-lite",
  "quinn",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "rustls-pki-types",
  "rustls-platform-verifier",
  "serde",
@@ -3554,9 +3554,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.47"
+version = "0.23.49"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
+checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
 dependencies = [
  "aws-lc-rs",
  "log",
@@ -3601,7 +3601,7 @@ dependencies = [
  "jni",
  "log",
  "once_cell",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "rustls-native-certs",
  "rustls-platform-verifier-android",
  "rustls-webpki 0.103.17",
@@ -3780,7 +3780,7 @@ dependencies = [
  "cfg_aliases",
  "httpdate",
  "reqwest 0.13.5",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "sentry-backtrace",
  "sentry-contexts",
  "sentry-core",
@@ -4217,7 +4217,7 @@ dependencies = [
  "log",
  "memchr",
  "percent-encoding",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -4699,7 +4699,7 @@ version = "0.26.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c9cc2678c2cdd569ef8215e2afd7954ada2ae20b4fdd2c5fe6139a3b02d105db"
 dependencies = [
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "tokio",
 ]
 
@@ -5145,7 +5145,7 @@ dependencies = [
  "base64 0.23.1",
  "log",
  "percent-encoding",
- "rustls 0.23.47",
+ "rustls 0.23.49",
  "rustls-pki-types",
  "ureq-proto",
  "utf8-zero",
