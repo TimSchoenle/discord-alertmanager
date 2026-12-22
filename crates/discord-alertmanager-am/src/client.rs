@@ -84,6 +84,12 @@ impl AlertmanagerClient {
         // default before the client is built, or building it panics. `ring` is the provider every
         // other TLS user in the tree links. Installing fails only when a default already exists,
         // and that default is then the one to keep, so the result is deliberately ignored.
+        #[expect(
+            deprecated,
+            reason = "rustls deprecates `ring` for having no post-quantum key exchange, not for a \
+                      fault; the one other provider it ships, `aws-lc-rs`, would be a second crypto \
+                      stack beside the `ring` that serenity and sqlx link"
+        )]
         let _ = rustls::crypto::ring::default_provider().install_default();
 
         let mut builder = Client::builder()
