@@ -74,7 +74,8 @@ tower-http = { version = "0.7", default-features = false }
 # provider next to the `ring` everything else uses. The `ring` provider is installed explicitly by
 # the one client built on this, so the crypto stack does not depend on another crate's features.
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
-# Only to install the `ring` provider for reqwest 0.13; the version is the one reqwest links.
+# Only to install the `ring` provider for reqwest 0.13 and for sentry's ureq; the version is the one
+# both link.
 rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
 
 # --- storage ----------------------------------------------------------------------------------
@@ -122,6 +123,9 @@ metrics-exporter-prometheus = { version = "0.19", default-features = false }
 # the stack everything else does and adds five crates rather than forty. It is blocking, which
 # costs nothing: sentry runs every transport on a thread of its own regardless.
 #
+# `rustls` stays off here because it turns on `ureq/rustls`, which selects `aws-lc-rs` from ureq 3.6
+# on. The `ureq` entry below names the TLS features instead, without a provider.
+#
 # `tracing` pulls `sentry-tracing`, which is the whole subscriber integration, so there is no
 # second manifest entry to drift to another version. `logs`, `metrics` and `release-health` stay
 # off: the first two duplicate the tracing subscriber and the Prometheus exporter, and the third
@@ -137,10 +141,12 @@ sentry = { version = "0.49", default-features = false, features = [
     "backtrace",
     "contexts",
     "panic",
-    "rustls",
     "tracing",
     "ureq",
 ] }
+# Only to pick the TLS features of sentry's transport; the version is the one sentry links.
+# `telemetry::install_sentry` installs the `ring` provider before the client can send anything.
+ureq = { version = "3.5", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
 
 # --- tooling / tests --------------------------------------------------------------------------
 clap = { version = "4", features = ["derive"] }

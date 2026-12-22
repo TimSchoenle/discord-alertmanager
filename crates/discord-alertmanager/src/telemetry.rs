@@ -181,6 +181,17 @@ pub(crate) fn install_sentry(config: &SentryConfig) -> Result<bool> {
         .parse()
         .context("parsing `telemetry.sentry.dsn`")?;
 
+    // The transport's ureq is built without a crypto provider of its own, and with no process
+    // default it panics on the first event it sends. Installing fails only when a default already
+    // exists, and that default is then the one to keep, so the result is deliberately ignored.
+    #[expect(
+        deprecated,
+        reason = "rustls deprecates `ring` for having no post-quantum key exchange, not for a \
+                  fault; the one other provider it ships, `aws-lc-rs`, would be a second crypto \
+                  stack beside the `ring` that serenity and sqlx link"
+    )]
+    let _ = rustls::crypto::ring::default_provider().install_default();
+
     let mut options = sentry::ClientOptions::new();
     options.dsn = Some(dsn);
     options.debug = config.debug;
@@ -480,6 +491,21 @@ mod tests {
     #[test]
     fn a_configuration_without_a_dsn_binds_nothing() {
         assert!(!install_sentry(&SentryConfig::default()).expect("no DSN is not a failure"));
+    }
+
+    /// A configured client finds a crypto provider.
+    ///
+    /// The transport is built without one, and with no process default it panics on its own
+    /// thread, where no caller would see it.
+    #[test]
+    fn a_configured_client_has_a_crypto_provider() {
+        let config = SentryConfig {
+            dsn: Some("https://key@sentry.invalid/1".into()),
+            ..SentryConfig::default()
+        };
+
+        assert!(install_sentry(&config).expect("a valid configuration"));
+        assert!(rustls::crypto::CryptoProvider::get_default().is_some());
     }
 
     #[test]

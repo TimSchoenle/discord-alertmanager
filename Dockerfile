@@ -40,24 +40,6 @@ ENV BUILD_TARGET=aarch64-unknown-linux-musl \
 
 FROM chef-${TARGETARCH} AS chef
 
-# Debug-symbol upload is entirely opt-in (see the sentry-cli RUN in `builder` below), but the CLI
-# is installed here unconditionally: it is a few megabytes, the layer is shared by every build of
-# every architecture, and skipping it would mean deciding *now*, at FROM time, whether a later
-# `--secret id=sentry_token` will be supplied.
-#
-# Copied from Sentry's own image, pinned by digest, rather than downloaded from `releases/latest`.
-# The version is then a fact of the Dockerfile that Renovate bumps in a reviewable pull request,
-# and the bytes are the ones the digest names. The download it replaces asked the GitHub API for
-# the latest tag without authentication, so a rate-limited request got `null` back and the build
-# failed on the download, and two builds of one commit could ship different CLIs. The index is multi-platform, so
-# BuildKit picks the binary for the architecture being built.
-COPY --from=getsentry/sentry-cli:3.8.4@sha256:86669f74a31ff5286a05a3f8c8a6c843f0896018fc57bbed4d7889bb4bdd0156 \
-    /bin/sentry-cli /usr/local/bin/sentry-cli
-
-# The upload below runs only when a token is supplied, which CI never does. Without this, a CLI
-# that cannot start on the build architecture would surface only in the release job.
-RUN sentry-cli --version
-
 # The toolchain `rust-toolchain.toml` pins, installed once here so that every stage below compiles
 # with it. The base image ships whatever Rust was current when it was built. Without this, `cargo
 # chef cook` sees no toolchain file and compiles the dependencies with that version, and the build
@@ -106,8 +88,29 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,id=cargo-registry-${TARG
 
 # Upload debug symbols to Sentry before stripping.
 #
-# The upload reads /tmp/${BINARY_NAME}: the build output under target/ was removed with the
-# previous RUN.
+# A stage of its own, on Sentry's image, because the CLI in it is linked against glibc and cannot
+# start on the Alpine stages above. The upload is entirely opt-in, but the stage always runs:
+# `packer` copies its marker file, and BuildKit skips a stage nothing copies from.
+#
+# Sentry's own image, pinned by digest, rather than a download from `releases/latest`. The version
+# is then a fact of the Dockerfile that Renovate bumps in a reviewable pull request, and the bytes
+# are the ones the digest names. The index is multi-platform, so BuildKit picks the binary for the
+# architecture being built.
+FROM getsentry/sentry-cli:4.9.0@sha256:515b091acc4582709f6aefe649223b7fa9236e38a0999640adf543d9d22b53f0 AS symbols
+
+ARG EXECUTION_DIRECTORY
+ARG BINARY_NAME
+ARG TARGETARCH
+
+# The upload below runs only when a token is supplied, which CI never does. Without this, a CLI
+# that cannot start on the build architecture would surface only in the release job.
+RUN sentry --version
+
+# `--include-sources` reads the sources at the paths the binary was compiled from.
+WORKDIR ${EXECUTION_DIRECTORY}
+COPY . .
+COPY --from=builder /tmp/${BINARY_NAME} /tmp/${BINARY_NAME}
+
 ARG SENTRY_ORG
 ARG SENTRY_PROJECT
 ARG VERSION
@@ -115,17 +118,22 @@ ARG VERSION
 RUN --mount=type=secret,id=sentry_token,env=SENTRY_AUTH_TOKEN \
     sh -eu -c '\
       if [ -n "${SENTRY_AUTH_TOKEN:-}" ] && [ -n "${SENTRY_ORG:-}" ] && [ -n "${SENTRY_PROJECT:-}" ]; then \
-        echo "Uploading debug files for ${BUILD_TARGET} to Sentry." ; \
-        sentry-cli debug-files upload \
-          --auth-token "${SENTRY_AUTH_TOKEN}" \
-          --org "${SENTRY_ORG}" \
-          --project "${SENTRY_PROJECT}" \
-          --include-sources \
-          "/tmp/${BINARY_NAME}" ; \
+        echo "Uploading debug files for ${TARGETARCH} to Sentry." ; \
+        sentry debug-file upload \
+          "${SENTRY_ORG}/${SENTRY_PROJECT}" \
+          "/tmp/${BINARY_NAME}" \
+          --include-sources ; \
       else \
         echo "Skipping Sentry upload (missing token and/or org/project args)" ; \
-      fi \
+      fi ; \
+      touch /tmp/symbols-done \
     '
+
+FROM builder AS packer
+
+ARG BINARY_NAME
+
+COPY --from=symbols /tmp/symbols-done /tmp/symbols-done
 
 # Strip and compress after uploading symbols
 RUN strip --strip-all /tmp/${BINARY_NAME} && \
@@ -264,7 +272,7 @@ COPY --from=env /usr/share/zoneinfo /usr/share/zoneinfo
 COPY --from=contract-builder /out/contract.json /config/contract.json
 
 WORKDIR ${EXECUTION_DIRECTORY}
-COPY --from=builder --chmod=555 /tmp/${BINARY_NAME} ./app
+COPY --from=packer --chmod=555 /tmp/${BINARY_NAME} ./app
 
 USER ${USER_ID}:${GROUP_ID}
 

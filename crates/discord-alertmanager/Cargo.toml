@@ -40,6 +40,7 @@ dam-store-postgres.workspace = true
 dam-store-sqlite.workspace = true
 # The recorder is global state, so it is installed here and in no library.
 metrics-exporter-prometheus.workspace = true
+rustls.workspace = true
 secrecy.workspace = true
 # The Sentry hub is global state for the same reason the recorder is, and the client is linked
 # unconditionally for the same reason both store backends are: whether a deployment reports is a
@@ -50,6 +51,8 @@ tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal", "
 tokio-util.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
+# Named for its features alone: it is the transport `sentry` sends through.
+ureq.workspace = true
 
 [lints]
 workspace = true
