@@ -154,10 +154,10 @@ insta = "1"
 proptest = "1"
 rstest = "0.29"
 # `testcontainers-modules` re-exports `testcontainers` and requires the same minor, so the two move
-# together. 0.15 is the newest modules release and it needs `testcontainers` 0.27; renovate.json
-# holds `testcontainers` there until a modules release accepts 0.28.
-testcontainers = "0.27"
-testcontainers-modules = "0.15"
+# together. 0.16 is the newest modules release and it needs `testcontainers` 0.29; renovate.json
+# holds `testcontainers` there until a modules release accepts 0.30.
+testcontainers = "0.29"
+testcontainers-modules = "0.16"
 wiremock = "0.6"
 
 # Declared once and inherited by every member, so a crate cannot be held to a looser standard

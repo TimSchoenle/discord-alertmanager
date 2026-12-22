@@ -38,12 +38,6 @@ ignore = [
     # not carry `AAA Certificate Services`. Its only emSign root is the RSA `emSign Root CA - G1`,
     # so no path the gateway verifies reaches those intermediates.
     { id = "RUSTSEC-2026-0382", reason = "webpki-roots 1.0.11 trusts neither the emSign ECC roots nor AAA Certificate Services, so the distrusted intermediates have no trusted path." },
-    # `astral-tokio-tar` is unmaintained, with no successor release. It enters the graph only
-    # through `testcontainers`, a dev-dependency of the Postgres store tests and a dependency of
-    # `xtask`, which regenerates the sqlx offline cache; neither is part of the service binary or
-    # the image (`cargo build -p discord-alertmanager`). `testcontainers` 0.28 still depends on it.
-    # Reviewed 2026-11-15; re-review when `testcontainers` replaces it.
-    { id = "RUSTSEC-2026-0440", reason = "Unmaintained, reached only through testcontainers in tests and xtask; nothing it touches ships." },
     # `chrono` is unmaintained: informational, no vulnerability and no patched release. Moving this
     # workspace to jiff or time would not remove it, because serenity 0.12 and sqlx 0.9 depend on
     # it themselves. Reviewed 2026-12-04; re-review when both offer a chrono-free release.
@@ -113,15 +107,14 @@ skip = [
     { crate = "digest" },
     { crate = "getrandom" },
     { crate = "hashbrown" },
-    { crate = "itertools" },
-    { crate = "r-efi" },
+    { crate = "io-lifetimes", reason = "fs-set-times 0.20 and cap-primitives 4 need different majors, pinned by testcontainers through bollard; tests and xtask only" },
     { crate = "rand" },
-    { crate = "rand_chacha" },
     { crate = "rand_core" },
     { crate = "reqwest" },
     { crate = "rustls" },
     { crate = "rustls-webpki" },
     { crate = "secrecy" },
+    { crate = "sha2", reason = "bollard-llb 0.2 needs 0.10 and sqlx 0.11, pinned by testcontainers through bollard; tests and xtask only" },
     { crate = "syn" },
     { crate = "thiserror" },
     { crate = "thiserror-impl" },
