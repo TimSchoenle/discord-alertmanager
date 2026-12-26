@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.10.2](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.10.1...v0.10.2) (2026-12-26)
+
+
+### Build System
+
+* **deps:** keep ring as the only crypto provider under sentry ([#316](https://github.com/TimSchoenle/discord-alertmanager/issues/316)) ([73bbf60](https://github.com/TimSchoenle/discord-alertmanager/commit/73bbf60df717c758cfded880b1b03393cd9381b5))
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#301](https://github.com/TimSchoenle/discord-alertmanager/issues/301)) ([5c37b72](https://github.com/TimSchoenle/discord-alertmanager/commit/5c37b72ec375b8b287e01187a8c70ce2c59e09ad))
+* **deps:** update alpine:3.25 docker digest to deacde4 ([#309](https://github.com/TimSchoenle/discord-alertmanager/issues/309)) ([71a47bd](https://github.com/TimSchoenle/discord-alertmanager/commit/71a47bd0b5d1f808b48883a02de42b256b31589f))
+* **deps:** update getsentry/sentry-cli docker tag to v4 ([#286](https://github.com/TimSchoenle/discord-alertmanager/issues/286)) ([006fa14](https://github.com/TimSchoenle/discord-alertmanager/commit/006fa1429cf113ac2719aeaa2cc9c245c7c27c50))
+* **deps:** update rust crate rustls to v0.23.48 ([#282](https://github.com/TimSchoenle/discord-alertmanager/issues/282)) ([9c46d3c](https://github.com/TimSchoenle/discord-alertmanager/commit/9c46d3c92c7ef6d117a416625bf322c2a917d21b))
+* **deps:** update rust crate terrace-config to v0.20.2 ([#319](https://github.com/TimSchoenle/discord-alertmanager/issues/319)) ([f9425c3](https://github.com/TimSchoenle/discord-alertmanager/commit/f9425c3ddd3354f8c5e1d91bce51d30d28b2e911))
+* **deps:** update rust crate testcontainers-modules to 0.16 ([#305](https://github.com/TimSchoenle/discord-alertmanager/issues/305)) ([c78abc2](https://github.com/TimSchoenle/discord-alertmanager/commit/c78abc2d6afb55d495d0282f3cc0aa4110401c6d))
+
 ## [0.10.1](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.10.0...v0.10.1) (2026-12-19)
 
 
