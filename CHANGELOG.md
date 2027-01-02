@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.10.3](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.10.2...v0.10.3) (2027-01-02)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#322](https://github.com/TimSchoenle/discord-alertmanager/issues/322)) ([efab1e1](https://github.com/TimSchoenle/discord-alertmanager/commit/efab1e1097d1a3505edc66609973cf3605eb047e))
+* **deps:** update rust crate reqwest to v0.13.6 ([#330](https://github.com/TimSchoenle/discord-alertmanager/issues/330)) ([d313577](https://github.com/TimSchoenle/discord-alertmanager/commit/d313577afdd0f8a903f1b7cd68ff8a8a369d8547))
+* **deps:** update rust crate terrace-config to v0.20.3 ([#331](https://github.com/TimSchoenle/discord-alertmanager/issues/331)) ([9466248](https://github.com/TimSchoenle/discord-alertmanager/commit/94662487c5b21f9ffcd62914a1e5afbfd20a58cf))
+* **deps:** update rust docker tag to v1.101 ([#324](https://github.com/TimSchoenle/discord-alertmanager/issues/324)) ([5c90f81](https://github.com/TimSchoenle/discord-alertmanager/commit/5c90f81a4f8b874033e64c82629cf66f34457d8b))
+
 ## [0.10.2](https://github.com/TimSchoenle/discord-alertmanager/compare/v0.10.1...v0.10.2) (2026-12-27)
 
 
