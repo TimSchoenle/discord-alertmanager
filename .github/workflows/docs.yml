@@ -4,10 +4,10 @@ name: docs
 # job in generate.yaml renders it, together with the configuration reference it lifts tables from,
 # and generate-commit.yaml commits the result to the branch.
 #
-# This workflow is the other direction. On every event, including a push to `main` and a pull
-# request from a fork, the `readme` job renders in `check` mode: nothing is written, and a stale
-# `README.md` fails the job. Without that, editing `README.md` directly would appear to work right
-# up until the next pull request silently reverted it.
+# This workflow is the other direction. On every event but a release-please pull request, including
+# a push to `main` and a pull request from a fork, the `readme` job renders in `check` mode:
+# nothing is written, and a stale `README.md` fails the job. Without that, editing `README.md`
+# directly would appear to work right up until the next pull request silently reverted it.
 
 on:
   pull_request:
@@ -23,8 +23,13 @@ permissions: {}
 jobs:
   check:
     name: readme
-    # Runs on every event, so the check a branch protection rule requires always reports. On a pull
-    # request from this repository it can fail on the commit generate-commit.yaml is about to
+    # Skipped on the release App's release-please pull requests: `Generated Files` checks the README.
+    if: >-
+      !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
+    # Runs on every other event, so the check a branch protection rule requires always reports. On a
+    # pull request from this repository it can fail on the commit generate-commit.yaml is about to
     # replace; the run for the rendered commit is the one that gates the merge.
     runs-on: ubuntu-latest
     timeout-minutes: 10

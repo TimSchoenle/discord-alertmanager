@@ -32,6 +32,11 @@ jobs:
   # the category jactionlint and, with strict-exit, fails on findings of every level.
   action-lint:
     name: Action Lint
+    # Skipped on the release App's release-please pull requests: they change no workflow.
+    if: >-
+      !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -64,6 +69,11 @@ jobs:
   # across arbitrary commits. None of them is enforced by anything else in the pipeline.
   deny:
     name: Cargo Deny
+    # Skipped on the release App's release-please pull requests: they move no dependency.
+    if: >-
+      !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
